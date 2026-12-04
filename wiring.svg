@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 680" font-family="Arial,sans-serif" font-size="14">
+<rect width="900" height="680" fill="#fff"/>
+<text x="450" y="30" text-anchor="middle" font-size="20" font-weight="bold">Ping-pong scorer wiring (ESP32 + 3 piezo sensors)</text>
+<rect x="40" y="50" width="180" height="580" rx="10" fill="#e8eef7" stroke="#234" stroke-width="2"/>
+<text x="130" y="330" text-anchor="middle" font-size="18" font-weight="bold">ESP32</text>
+<text x="130" y="352" text-anchor="middle" fill="#555">DevKit</text>
+<line x1="250" y1="190" x2="250" y2="600" stroke="#000" stroke-width="2"/>
+<line x1="220" y1="600" x2="250" y2="600" stroke="#000" stroke-width="2"/>
+<text x="212" y="595" text-anchor="end">GND</text>
+<text x="212" y="84" text-anchor="end">GPIO 34</text>
+<line x1="220" y1="90" x2="700" y2="90" stroke="#c0392b" stroke-width="2"/>
+<line x1="250" y1="190" x2="700" y2="190" stroke="#000" stroke-width="2"/>
+<circle cx="250" cy="190" r="4"/>
+<line x1="380" y1="90" x2="380" y2="115" stroke="#c0392b" stroke-width="2"/><line x1="380" y1="165" x2="380" y2="190" stroke="#000" stroke-width="2"/>
+<rect x="370" y="115" width="20" height="50" fill="#fff" stroke="#000" stroke-width="2"/>
+<text x="398" y="145">1 MΩ</text>
+<line x1="500" y1="90" x2="500" y2="125" stroke="#c0392b" stroke-width="2"/><line x1="500" y1="155" x2="500" y2="190" stroke="#000" stroke-width="2"/>
+<polygon points="486,155 514,155 500,125" fill="#fff" stroke="#000" stroke-width="2"/>
+<polyline points="486,121 486,125 514,125 514,129" fill="none" stroke="#000" stroke-width="2"/>
+<text x="522" y="138">3.3 V zener</text><text x="522" y="154" fill="#555" font-size="12">bar (cathode) up</text>
+<line x1="640" y1="90" x2="640" y2="118" stroke="#c0392b" stroke-width="2"/><line x1="640" y1="162" x2="640" y2="190" stroke="#000" stroke-width="2"/>
+<circle cx="640" cy="140" r="22" fill="#fff6d6" stroke="#000" stroke-width="2"/>
+<text x="640" y="145" text-anchor="middle" font-size="16">~</text>
+<text x="648" y="113" font-weight="bold">+</text><text x="648" y="178">–</text>
+<text x="670" y="145">piezo</text>
+<circle cx="380" cy="90" r="4" fill="#c0392b"/><circle cx="380" cy="190" r="4"/>
+<circle cx="500" cy="90" r="4" fill="#c0392b"/><circle cx="500" cy="190" r="4"/>
+<circle cx="640" cy="90" r="4" fill="#c0392b"/><circle cx="640" cy="190" r="4"/>
+<text x="300" y="76" font-weight="bold">LEFT table sensor</text><text x="300" y="212" fill="#555" font-size="12">tape under the LEFT half</text>
+<text x="212" y="254" text-anchor="end">GPIO 35</text>
+<line x1="220" y1="260" x2="700" y2="260" stroke="#c0392b" stroke-width="2"/>
+<line x1="250" y1="360" x2="700" y2="360" stroke="#000" stroke-width="2"/>
+<circle cx="250" cy="360" r="4"/>
+<line x1="380" y1="260" x2="380" y2="285" stroke="#c0392b" stroke-width="2"/><line x1="380" y1="335" x2="380" y2="360" stroke="#000" stroke-width="2"/>
+<rect x="370" y="285" width="20" height="50" fill="#fff" stroke="#000" stroke-width="2"/>
+<text x="398" y="315">1 MΩ</text>
+<line x1="500" y1="260" x2="500" y2="295" stroke="#c0392b" stroke-width="2"/><line x1="500" y1="325" x2="500" y2="360" stroke="#000" stroke-width="2"/>
+<polygon points="486,325 514,325 500,295" fill="#fff" stroke="#000" stroke-width="2"/>
+<polyline points="486,291 486,295 514,295 514,299" fill="none" stroke="#000" stroke-width="2"/>
+<text x="522" y="308">3.3 V zener</text><text x="522" y="324" fill="#555" font-size="12">bar (cathode) up</text>
+<line x1="640" y1="260" x2="640" y2="288" stroke="#c0392b" stroke-width="2"/><line x1="640" y1="332" x2="640" y2="360" stroke="#000" stroke-width="2"/>
+<circle cx="640" cy="310" r="22" fill="#fff6d6" stroke="#000" stroke-width="2"/>
+<text x="640" y="315" text-anchor="middle" font-size="16">~</text>
+<text x="648" y="283" font-weight="bold">+</text><text x="648" y="348">–</text>
+<text x="670" y="315">piezo</text>
+<circle cx="380" cy="260" r="4" fill="#c0392b"/><circle cx="380" cy="360" r="4"/>
+<circle cx="500" cy="260" r="4" fill="#c0392b"/><circle cx="500" cy="360" r="4"/>
+<circle cx="640" cy="260" r="4" fill="#c0392b"/><circle cx="640" cy="360" r="4"/>
+<text x="300" y="246" font-weight="bold">RIGHT table sensor</text><text x="300" y="382" fill="#555" font-size="12">tape under the RIGHT half</text>
+<text x="212" y="424" text-anchor="end">GPIO 32</text>
+<line x1="220" y1="430" x2="700" y2="430" stroke="#c0392b" stroke-width="2"/>
+<line x1="250" y1="530" x2="700" y2="530" stroke="#000" stroke-width="2"/>
+<circle cx="250" cy="530" r="4"/>
+<line x1="380" y1="430" x2="380" y2="455" stroke="#c0392b" stroke-width="2"/><line x1="380" y1="505" x2="380" y2="530" stroke="#000" stroke-width="2"/>
+<rect x="370" y="455" width="20" height="50" fill="#fff" stroke="#000" stroke-width="2"/>
+<text x="398" y="485">1 MΩ</text>
+<line x1="500" y1="430" x2="500" y2="465" stroke="#c0392b" stroke-width="2"/><line x1="500" y1="495" x2="500" y2="530" stroke="#000" stroke-width="2"/>
+<polygon points="486,495 514,495 500,465" fill="#fff" stroke="#000" stroke-width="2"/>
+<polyline points="486,461 486,465 514,465 514,469" fill="none" stroke="#000" stroke-width="2"/>
+<text x="522" y="478">3.3 V zener</text><text x="522" y="494" fill="#555" font-size="12">bar (cathode) up</text>
+<line x1="640" y1="430" x2="640" y2="458" stroke="#c0392b" stroke-width="2"/><line x1="640" y1="502" x2="640" y2="530" stroke="#000" stroke-width="2"/>
+<circle cx="640" cy="480" r="22" fill="#fff6d6" stroke="#000" stroke-width="2"/>
+<text x="640" y="485" text-anchor="middle" font-size="16">~</text>
+<text x="648" y="453" font-weight="bold">+</text><text x="648" y="518">–</text>
+<text x="670" y="485">piezo</text>
+<circle cx="380" cy="430" r="4" fill="#c0392b"/><circle cx="380" cy="530" r="4"/>
+<circle cx="500" cy="430" r="4" fill="#c0392b"/><circle cx="500" cy="530" r="4"/>
+<circle cx="640" cy="430" r="4" fill="#c0392b"/><circle cx="640" cy="530" r="4"/>
+<text x="300" y="416" font-weight="bold">NET sensor</text><text x="300" y="552" fill="#555" font-size="12">tape on the net post</text>
+<text x="450" y="660" text-anchor="middle" fill="#555" font-size="13">Red = signal to ADC pin, black = ground. All 3 grounds join one GND pin. Resistor, zener and piezo are in PARALLEL.</text>
+</svg>

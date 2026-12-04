@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ping-Pong Scorer</title>
+<style>
+  :root { --bg:#10151c; --card:#1b2330; --txt:#eef2f7; --mut:#8a97a8; --acc:#2ecc71; --warn:#e67e22; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:system-ui,sans-serif; background:var(--bg); color:var(--txt); min-height:100vh; }
+  header { display:flex; justify-content:space-between; align-items:center; padding:12px 16px; }
+  h1 { font-size:18px; margin:0; }
+  button { font:inherit; border:0; border-radius:10px; padding:12px 16px; background:#2c3a4e; color:var(--txt); }
+  button.primary { background:var(--acc); color:#06210f; font-weight:700; }
+  button:active { filter:brightness(1.2); }
+  #status { color:var(--mut); font-size:13px; padding:0 16px 8px; }
+  .board { display:grid; grid-template-columns:1fr 1fr; gap:12px; padding:0 12px; }
+  .side { background:var(--card); border-radius:16px; padding:12px; text-align:center; position:relative; border:3px solid transparent; }
+  .side.serving { border-color:var(--acc); }
+  .side.winner { background:#1f4d2f; }
+  .side input { width:100%; background:none; border:0; color:var(--mut); text-align:center; font-size:16px; }
+  .score { font-size:min(34vw,160px); font-weight:800; line-height:1; margin:8px 0; }
+  .serve { height:18px; font-size:13px; color:var(--acc); }
+  #banner { text-align:center; font-size:22px; font-weight:700; min-height:34px; padding:12px; color:var(--acc); }
+  .row { display:flex; gap:8px; flex-wrap:wrap; justify-content:center; padding:4px 12px; }
+  #log { margin:12px; background:var(--card); border-radius:12px; padding:10px; height:150px; overflow:auto; font:12px ui-monospace,monospace; color:var(--mut); white-space:pre-wrap; }
+  .hint { color:var(--mut); font-size:12px; text-align:center; padding:4px 16px 16px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>🏓 Ping-Pong Scorer</h1>
+  <button id="connect" class="primary">Connect</button>
+</header>
+<div id="status">Not connected</div>
+
+<div class="board">
+  <div class="side" id="sideL"><input id="nameL" value="Left" aria-label="Left player name">
+    <div class="score" id="scoreL">0</div><div class="serve" id="serveL"></div></div>
+  <div class="side" id="sideR"><input id="nameR" value="Right" aria-label="Right player name">
+    <div class="score" id="scoreR">0</div><div class="serve" id="serveR"></div></div>
+</div>
+<div id="banner"></div>
+
+<div class="row">
+  <button data-cmd="r">New match</button>
+  <button data-cmd="s">Swap server</button>
+  <button data-cmd="-">Sensitivity ▲</button>
+  <button data-cmd="+">Sensitivity ▼</button>
+  <button data-cmd="t">Sensor levels</button>
+</div>
+<div class="hint">Sensitivity ▲ lowers the threshold (more sensitive), ▼ raises it.</div>
+<div id="log"></div>
+
+<script>
+const SVC = '6e400001-b5a3-f393-e0a9-e50e24dcca9e';
+const RX  = '6e400002-b5a3-f393-e0a9-e50e24dcca9e'; // phone -> ESP32
+const TX  = '6e400003-b5a3-f393-e0a9-e50e24dcca9e'; // ESP32 -> phone
+const $ = id => document.getElementById(id);
+let device, rxChar, buf = '';
+
+function log(t) { const l = $('log'); l.textContent += t + '\n'; l.scrollTop = l.scrollHeight; }
+function setStatus(t) { $('status').textContent = t; }
+
+async function connect() {
+  if (!navigator.bluetooth) { setStatus('Web Bluetooth not supported. Use Chrome on Android or desktop.'); return; }
+  try {
+    device = await navigator.bluetooth.requestDevice({ filters: [{ services: [SVC] }] });
+    device.addEventListener('gattserverdisconnected', () => { setStatus('Disconnected'); $('connect').textContent = 'Connect'; });
+    setStatus('Connecting…');
+    const server = await device.gatt.connect();
+    const svc = await server.getPrimaryService(SVC);
+    rxChar = await svc.getCharacteristic(RX);
+    const tx = await svc.getCharacteristic(TX);
+    tx.addEventListener('characteristicvaluechanged', e => onData(new TextDecoder().decode(e.target.value)));
+    await tx.startNotifications();
+    setStatus('Connected to ' + device.name);
+    $('connect').textContent = 'Disconnect';
+    send('p');
+  } catch (err) { setStatus('Connect failed: ' + err.message); }
+}
+
+async function send(c) {
+  if (!rxChar) return;
+  try { await rxChar.writeValue(new TextEncoder().encode(c)); } catch (e) { log('send error: ' + e.message); }
+}
+
+function onData(chunk) {
+  buf += chunk;
+  let i;
+  while ((i = buf.indexOf('\n')) >= 0) { handleLine(buf.slice(0, i).trim()); buf = buf.slice(i + 1); }
+}
+
+function handleLine(line) {
+  if (!line) return;
+  if (line.startsWith('S,')) {                       // S,left,right,server
+    const [, l, r, srv] = line.split(',');
+    const wasL = +$('scoreL').textContent, wasR = +$('scoreR').textContent;
+    $('scoreL').textContent = l; $('scoreR').textContent = r;
+    $('sideL').classList.toggle('serving', srv === 'L');
+    $('sideR').classList.toggle('serving', srv === 'R');
+    $('serveL').textContent = srv === 'L' ? '● serving' : '';
+    $('serveR').textContent = srv === 'R' ? '● serving' : '';
+    if ((+l !== wasL || +r !== wasR) && navigator.vibrate) navigator.vibrate(80);
+    if (+l === 0 && +r === 0) { $('banner').textContent = ''; $('sideL').classList.remove('winner'); $('sideR').classList.remove('winner'); }
+    return;
+  }
+  if (line.startsWith('GAME OVER')) {
+    const left = line.includes('LEFT');
+    const name = left ? $('nameL').value : $('nameR').value;
+    $('banner').textContent = '🏆 ' + name + ' wins!';
+    $(left ? 'sideL' : 'sideR').classList.add('winner');
+    if (navigator.vibrate) navigator.vibrate([200, 100, 200]);
+  }
+  if (line.startsWith('SCORE')) return;               // human-readable duplicate of S,
+  log(line.replace('LEFT', $('nameL').value).replace('RIGHT', $('nameR').value));
+}
+
+$('connect').onclick = () => {
+  if (device && device.gatt.connected) device.gatt.disconnect(); else connect();
+};
+document.querySelectorAll('[data-cmd]').forEach(b => {
+  // firmware: '+' raises threshold (less sensitive), '-' lowers it (more sensitive)
+  b.onclick = () => send(b.dataset.cmd);
+});
+</script>
+</body>
+</html>
